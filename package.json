@@ -7,7 +7,7 @@
     "start": "node src/server/index.js",
     "dev": "node src/server/index.js",
     "init-db": "node src/server/services/init-db.js",
-    "test": "node --test tests/**/*.test.js"
+    "test": "node --test tests/*.test.js"
   },
   "dependencies": {
     "dotenv": "^16.6.1",
