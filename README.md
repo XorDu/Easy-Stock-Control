@@ -1,5 +1,7 @@
 # Easy Stock Control — Sistema de Inventario y Trazabilidad de Lotes (FIFO)
 
+[![CI](https://github.com/XorDu/Easy-Stock-Control/actions/workflows/ci.yml/badge.svg)](https://github.com/XorDu/Easy-Stock-Control/actions/workflows/ci.yml)
+
 Sistema web full-stack desarrollado en **Node.js, Express y MySQL** para el control operativo y financiero de inventario en cantinas y comercios de alimentos, con gestión automática de lotes por método **FIFO (First-In, First-Out)** y alertas de vencimiento.
 
 ---
@@ -70,3 +72,25 @@ node server.js
 ```
 
 Abrir en el navegador: `http://localhost:3000`
+
+---
+
+## Pruebas Automatizadas
+
+La suite en `tests/` utiliza el corredor nativo `node --test` para validar la lógica FIFO de descuento de lotes, clasificación de alertas de vencimiento y stock bajo, control de acceso RBAC y definición del esquema relacional:
+
+```bash
+npm test
+```
+
+---
+
+## Despliegue con Docker y Nginx
+
+El proyecto incluye `Dockerfile`, `docker-compose.yml` (Node.js + MySQL 8.0 + Nginx) y `deploy/nginx.conf`:
+
+```bash
+DB_PASSWORD="clave-segura-produccion" docker compose up -d --build
+```
+
+Nginx actúa como proxy inverso en el puerto `80` hacia el servidor Node.js.
